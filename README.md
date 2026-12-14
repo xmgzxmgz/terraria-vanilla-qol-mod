@@ -54,10 +54,12 @@ All panels and feature names are in **Simplified Chinese**.
 ### Steps
 1. Launch Terraria 1.4.6.2.
 2. Run `TerrariaLoader.exe` as **Administrator** (allow EasyHook through your antivirus). A desktop file `TerrariaPatchInjector-ok.txt` means injection succeeded.
-3. In game, press **`P`** to receive the creation wand. Hold it and:
+3. About 1 second after entering a world, the creation wand is **added to your inventory automatically** (no key needed); press **`P`** to re-issue if lost. Hold it and:
    - **Right click** — wand settings panel (blueprint / presets)
    - **Left click** — place
 4. Press **`~`** to open the QoL panel and toggle features.
+
+> **Injection timing matters.** Inject **before** entering the world (launch game → run injector → then enter world / join server). Re-inject after every game restart.
 
 See [USAGE.md](USAGE.md) for the full hotkey table and [MULTIPLAYER.md](MULTIPLAYER.md) for online play.
 

@@ -18,7 +18,8 @@ namespace ImproveGamePatch.Patches
     public class InfiniteBuffPatch
     {
         private static bool _logged;
-        private const int RequiredStack = 30;
+        private static readonly System.Collections.Generic.HashSet<int> _loggedBuffs = new System.Collections.Generic.HashSet<int>();
+        private const int RequiredStack = 1; // 携带 1 瓶即生效（原上游为 30，太高导致"药水不生效"）
 
         // Known buff-granting items: (itemId, buffId, buffDuration)
         // Buff food and potion mappings
@@ -144,12 +145,19 @@ namespace ImproveGamePatch.Patches
             }
 
             // Apply buffs for items with enough stack
+            int appliedCount = 0;
             foreach (var (itemId, buffId) in BuffItems)
             {
                 if (stacks.TryGetValue(itemId, out int count) && count >= RequiredStack)
                 {
                     // Apply buff for 30 seconds (renewed every frame, so effectively permanent)
                     player.AddBuff(buffId, 1800);
+                    appliedCount++;
+                    if (!_loggedBuffs.Contains(buffId))
+                    {
+                        _loggedBuffs.Add(buffId);
+                        TriggerLog.Write("InfiniteBuff", "药水 item=" + itemId + " x" + count + " → buff=" + buffId);
+                    }
                 }
             }
 

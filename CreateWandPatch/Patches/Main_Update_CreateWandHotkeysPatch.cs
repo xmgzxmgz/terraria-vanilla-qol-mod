@@ -26,6 +26,8 @@ namespace CreateWandPatch.Patches
 	{
 		private static KeyboardState _lastKb;
 		private static int _giveCooldown;
+		private static int _autoGiveFrame;
+		private static bool _autoGiveDone;
 
 		[HarmonyPostfix]
 		public static void Postfix(GameTime gameTime)
@@ -41,6 +43,28 @@ namespace CreateWandPatch.Patches
 				var p = Main.LocalPlayer;
 				if (p == null || !p.active || Main.gameMenu)
 					return;
+
+				// 进世界后自动把创造魔杖加入背包（约 1 秒后），无需按 P。
+				// 每个游戏进程只自动给一次；若已移除仍可按 P 补发。
+				if (!_autoGiveDone)
+				{
+					if (++_autoGiveFrame > 60)
+					{
+						bool hasWand = false;
+						for (int s = 0; s < 50; s++)
+						{
+							if (p.inventory[s] != null && p.inventory[s].type == CreateWandIds.ItemType)
+							{ hasWand = true; break; }
+						}
+						if (hasWand)
+							_autoGiveDone = true;
+						else if (_giveCooldown == 0)
+						{
+							GiveCreateWand(p);
+							_autoGiveDone = true;
+						}
+					}
+				}
 
 				ApplyDefaultPlacementPaceByNetMode();
 
