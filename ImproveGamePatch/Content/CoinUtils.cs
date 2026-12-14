@@ -28,9 +28,11 @@ namespace ImproveGamePatch.Content
 
         /// <summary>
         /// Move coins from inventory slots 50-53 to the player's piggy bank.
+        /// Returns the number of coin stacks moved.
         /// </summary>
-        public static void MoveCoinsToBank(Player player)
+        public static int MoveCoinsToBank(Player player)
         {
+            int movedStacks = 0;
             // First pass: try to combine with existing bank coins
             for (int invSlot = 50; invSlot < 54; invSlot++)
             {
@@ -51,6 +53,7 @@ namespace ImproveGamePatch.Content
 
                     bankCoin.stack += transfer;
                     coin.stack -= transfer;
+                    movedStacks++;
                     if (coin.stack <= 0)
                     {
                         coin.TurnToAir();
@@ -68,10 +71,12 @@ namespace ImproveGamePatch.Content
                     {
                         player.bank.item[bankSlot] = coin.Clone();
                         coin.TurnToAir();
+                        movedStacks++;
                         break;
                     }
                 }
             }
+            return movedStacks;
         }
     }
 }

@@ -8,6 +8,7 @@ namespace ImproveGamePatch.Patches
     [HarmonyPatch]
     public class BannerPatch
     {
+        private static bool _logged;
         /// <summary>
         /// Add banner buffs from the player's inventory to SceneMetrics.
         /// In SP: only processes the local player (myPlayer check).
@@ -21,6 +22,7 @@ namespace ImproveGamePatch.Patches
         private static void Postfix_PlayerUpdate(Player __instance)
         {
             if (!Config.Get("BannerPatch", true)) return;
+            if (!_logged) { _logged = true; Main.NewText("[改善体验] 旗帜增益 已生效", 120, 220, 160); TriggerLog.Write("BannerBuff", "旗帜增益已生效"); }
             // SP / host-and-play: only process the local player
             if (!Main.dedServ && Main.myPlayer != __instance.whoAmI)
                 return;

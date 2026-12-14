@@ -8,11 +8,13 @@ namespace ImproveGamePatch.Patches
     [HarmonyPatch]
     public class FasterExtractinatorPatch
     {
+        private static bool _logged;
         [HarmonyPatch(typeof(Player), nameof(Player.PlaceThing))]
         [HarmonyPostfix]
         private static void Postfix_PlaceThing(Player __instance)
         {
             if (!Config.Get("FasterExtractinator", true)) return;
+            if (!_logged) { _logged = true; Main.NewText("[改善体验] 快速提炼 已生效", 120, 220, 160); TriggerLog.Write("FastExtract", "提炼加速已触发"); }
             if (Main.myPlayer != __instance.whoAmI)
                 return;
 

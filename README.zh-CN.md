@@ -84,9 +84,13 @@ dotnet build TerrariaPatchLoader/TerrariaLoader/TerrariaLoader.csproj -c Release
 ## 诊断
 
 日志写在桌面：
+- `QoL-trigger.log` — **每个功能实际触发时记一行**，用来确认功能是否真的在工作（被动功能首次生效还会在游戏内弹出 `[改善体验] xxx 已生效` 提示）
 - `CreateWandPatch-harmony.txt` / `ImproveGamePatch-harmony.txt` — 每个补丁的加载状态（找 `FAIL`）
 - `CreateWandPatch-mp.log` — 联机回档检测
 - `CreateWandPatch-outgoing-net.log` / `incoming-net.log` — 网络包（**`F9`** 开关）
+
+> 注意：多数 QoL 是被动生效的（堆叠、旗帜增益、无限增益、自动存钱等），不会有持续提示；
+> 连锁挖矿需实际挖矿、无限弹药需射击、不掉墓碑需死亡才触发。看 `QoL-trigger.log` 即可确认。
 
 ## 免责声明
 

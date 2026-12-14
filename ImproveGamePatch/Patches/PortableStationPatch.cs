@@ -11,11 +11,13 @@ namespace ImproveGamePatch.Patches
     [HarmonyPatch]
     public class PortableStationPatch
     {
+        private static bool _logged;
         [HarmonyPatch(typeof(Player), nameof(Player.AdjTiles))]
         [HarmonyPostfix]
         private static void Postfix_AdjTiles(Player __instance)
         {
             if (!Config.Get("PortableStation", true)) return;
+            if (!_logged) { _logged = true; Main.NewText("[改善体验] 便携制作站 已生效", 120, 220, 160); TriggerLog.Write("PortableStation", "便携制作站已生效"); }
             if (Main.myPlayer != __instance.whoAmI) return;
 
             for (int i = 0; i < 50; i++)

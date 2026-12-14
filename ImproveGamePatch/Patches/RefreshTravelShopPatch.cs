@@ -15,23 +15,29 @@ namespace ImproveGamePatch.Patches
     {
         private static KeyboardState _last;
 
-        [HarmonyPatch(typeof(Main), "Update", new[] { typeof(Microsoft.Xna.Framework.GameTime) })]
+        [HarmonyPatch(typeof(Main), "Update")]
         [HarmonyPostfix]
         private static void Postfix_Update()
         {
-            var kb = ControlPanel.Kb;
-            bool pressed = kb.IsKeyDown(Keys.T) && !_last.IsKeyDown(Keys.T);
-            _last = kb;
+            if (!Config.Get("RefreshTravelShop", true)) { _last = Keyboard.GetState(); return; }
+            if (Main.gameMenu || Main.drawingPlayerChat) { _last = Keyboard.GetState(); return; }
 
-            if (!pressed)
-                return;
-            if (!Config.Get("RefreshTravelShop", true))
-                return;
-            if (Main.netMode != 0 || Main.gameMenu || Main.drawingPlayerChat)
-                return;
-
-            Chest.SetupTravelShop();
-            Main.NewText("[改善体验] 旅行商人库存已刷新", 120, 220, 160);
+            var ks = Keyboard.GetState();
+            bool keyDown = ks.IsKeyDown(Keys.T);
+            if (keyDown && !_last.IsKeyDown(Keys.T))
+            {
+                TriggerLog.Write("RefreshTravelShop", "按T刷新商店 netMode=" + Main.netMode);
+                if (Main.netMode != 0)
+                {
+                    Main.NewText("[改善体验] 联机下商店由服务端管理，刷新仅限单机", 255, 180, 80);
+                }
+                else
+                {
+                    Chest.SetupTravelShop();
+                    Main.NewText("[改善体验] 旅行商人库存已刷新", 120, 220, 160);
+                }
+            }
+            _last = ks;
         }
     }
 }

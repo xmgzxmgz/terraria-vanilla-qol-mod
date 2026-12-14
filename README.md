@@ -84,9 +84,12 @@ The build references `Terraria.exe` / `ReLogic.dll` from your own install. Game 
 ## Diagnostics
 
 Logs are written to your Desktop:
+- `QoL-trigger.log` — **one line each time a feature actually fires**; passive features also show a one-time `[改善体验] ... 已生效` in-game toast
 - `CreateWandPatch-harmony.txt` / `ImproveGamePatch-harmony.txt` — every patch's load status (look for `FAIL`)
 - `CreateWandPatch-mp.log` — multiplayer rollback detection
 - `CreateWandPatch-outgoing-net.log` / `incoming-net.log` — network packets (toggle with **`F9`**)
+
+> Most QoL features are passive (stack limit, banner buffs, infinite buffs, auto bank) and fire silently — check `QoL-trigger.log` to confirm. Vein mining needs actual mining, infinite ammo needs shooting, no-tombstone needs a death.
 
 ## Disclaimer
 

@@ -17,6 +17,7 @@ namespace ImproveGamePatch.Patches
     [HarmonyPatch]
     public class InfiniteBuffPatch
     {
+        private static bool _logged;
         private const int RequiredStack = 30;
 
         // Known buff-granting items: (itemId, buffId, buffDuration)
@@ -116,6 +117,7 @@ namespace ImproveGamePatch.Patches
         private static void Postfix_UpdateBuffs(Player __instance)
         {
             if (!Config.Get("InfiniteBuff", true)) return;
+            if (!_logged) { _logged = true; Main.NewText("[改善体验] 无限增益 已生效", 120, 220, 160); TriggerLog.Write("InfiniteBuff", "无限增益已生效"); }
             if (Main.myPlayer != __instance.whoAmI)
                 return;
             if (Main.dedServ)

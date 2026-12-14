@@ -74,6 +74,7 @@ namespace ImproveGamePatch.Patches
             SearchOres(x, y, oreType, ores);
             if (ores.Count == 0) return;
 
+            TriggerLog.Write("VeinMiner", "连锁开采 " + ores.Count + " 格 (ore=" + oreType + ")");
             _isVeinMining = true;
             try
             {

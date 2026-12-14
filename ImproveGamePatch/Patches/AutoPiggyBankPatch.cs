@@ -11,6 +11,7 @@ namespace ImproveGamePatch.Patches
     [HarmonyPatch]
     public class AutoPiggyBankPatch
     {
+        private static bool _logged;
         private static int _frame;
 
         [HarmonyPatch(typeof(Player), "UpdateBuffs")]
@@ -19,14 +20,21 @@ namespace ImproveGamePatch.Patches
         {
             if (!Config.Get("AutoPiggyBank", true))
                 return;
-            if (Main.netMode != 0)
-                return;
             if (__instance.whoAmI != Main.myPlayer)
                 return;
             // 每 30 帧检查一次，避免每帧遍历
             if ((++_frame & 31) != 0)
                 return;
-            CoinUtils.MoveCoinsToBank(__instance);
+            int moved = CoinUtils.MoveCoinsToBank(__instance);
+            if (moved > 0)
+            {
+                TriggerLog.Write("AutoPiggyBank", "存入 " + moved + " 枚钱币 (netMode=" + Main.netMode + ")");
+                if (!_logged)
+                {
+                    _logged = true;
+                    Main.NewText("[改善体验] 自动存钱已生效", 120, 220, 160);
+                }
+            }
         }
     }
 }

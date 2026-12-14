@@ -15,7 +15,9 @@ namespace ImproveGamePatch.Patches
         [HarmonyPrefix]
         private static bool Prefix_DropTombstone()
         {
-            return !Config.Get("NoTombstone", true);
+            bool on = Config.Get("NoTombstone", true);
+            if (on) TriggerLog.Write("NoTombstone", "阻止墓碑掉落");
+            return !on;
         }
     }
 }

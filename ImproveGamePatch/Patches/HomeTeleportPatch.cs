@@ -100,6 +100,7 @@ namespace ImproveGamePatch.Patches
 
             if (keyDown && !_wasKeyDown)
             {
+                TriggerLog.Write("HomeTeleport", "按H home");
                 if (HasTeleportItem(player, out int itemType, out bool isPotionOfReturn))
                 {
                     if (isPotionOfReturn)
