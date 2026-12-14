@@ -89,9 +89,16 @@ namespace TerrariaLoader
 					: string.Empty));
 			Console.WriteLine("正在改为注入当前仍存活的 Terraria 进程…");
 
-			var live = FindLiveTerrariaProcess();
+			// Steam 启动/慢速环境下，新进程可能尚未出现：等待重试最多 30 秒
+			Process live = null;
+			for (int i = 0; i < 60; i++)
+			{
+				live = FindLiveTerrariaProcess();
+				if (live != null) break;
+				Thread.Sleep(500);
+			}
 			if (live == null)
-				throw new InvalidOperationException("没有仍在运行的 Terraria.exe，无法注入。请先启动游戏或结束冲突进程。");
+				throw new InvalidOperationException("等待 30 秒后仍没有运行的 Terraria.exe，无法注入。请确认游戏已正常启动。");
 
 			Console.WriteLine("改用 PID=" + live.Id + "。");
 			proc = live;
@@ -183,7 +190,11 @@ namespace TerrariaLoader
 
 		private static bool ArgIsLaunchFlag(string a) =>
 			string.Equals(a, "--launch", StringComparison.OrdinalIgnoreCase)
-			|| string.Equals(a, "-launch", StringComparison.OrdinalIgnoreCase);
+			|| string.Equals(a, "-launch", StringComparison.OrdinalIgnoreCase)
+			|| string.Equals(a, "--steam", StringComparison.OrdinalIgnoreCase);
+
+		private static bool ArgIsSteamFlag(string a) =>
+			string.Equals(a, "--steam", StringComparison.OrdinalIgnoreCase);
 
 		private static string ResolveTerrariaExe(string[] args)
 		{
@@ -229,6 +240,7 @@ namespace TerrariaLoader
 			}
 
 			bool forceLaunch = args.Any(ArgIsLaunchFlag);
+			bool steamMode = args.Any(ArgIsSteamFlag);
 			string terrariaExe = ResolveTerrariaExe(args);
 
 			var beforeIds = new HashSet<int>(Process.GetProcessesByName("Terraria").Select(p => p.Id));
@@ -338,6 +350,23 @@ namespace TerrariaLoader
 				InjectWithRetries(proc.Id, injectDll);
 
 				Console.WriteLine("已注入 " + proc.Id + "，请在桌面查看 TerrariaPatchInjector-ok.txt 或 CreateWandPatch / Harmony 日志。");
+
+				if (steamMode)
+				{
+					// Steam 启动项模式：保持本进程运行直到游戏退出，Steam 才会正确显示"正在游戏"。
+					Console.WriteLine("[steam] 守护中：等待游戏退出后本启动器才结束…");
+					try
+					{
+						while (true)
+						{
+							proc.Refresh();
+							if (proc.HasExited) break;
+							Thread.Sleep(1500);
+						}
+						Console.WriteLine("[steam] 游戏已退出，启动器结束。");
+					}
+					catch { }
+				}
 				return 0;
 			}
 			catch (OutOfMemoryException oom) when (oom.Message.Contains("Code: 5"))

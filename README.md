@@ -51,8 +51,16 @@ All panels and feature names are in **Simplified Chinese**.
 - A **legal copy of Terraria 1.4.6.2** (Steam / GOG). This project does **not** redistribute game files.
 - Windows 10/11.
 
-### Recommended: auto-inject on startup
-Run `auto-inject/INSTALL.vbs` once — from then on the patch is **injected automatically whenever Terraria starts**, no manual Loader step and no timing to worry about. Uninstall with `auto-inject/UNINSTALL.vbs`. See [auto-inject/说明.md](auto-inject/说明.md).
+### Recommended: Steam launch options (earliest, most reliable)
+In Steam, right-click Terraria → Properties → Launch Options and set:
+
+```
+"<path to TerrariaLoader.exe>" --steam %command%
+```
+
+From then on, clicking Play in Steam **injects at game startup**, so UI features (wand panel, display tweaks) attach correctly. See [Steam启动项设置.md](Steam启动项设置.md).
+
+> Alternative: `auto-inject/INSTALL.vbs` is a watcher-based approach (injects after detecting the game, later timing). Use one or the other, not both.
 
 ### Manual steps
 1. Launch Terraria 1.4.6.2.

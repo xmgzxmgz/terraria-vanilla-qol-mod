@@ -51,8 +51,16 @@
 - **正版泰拉瑞亚 1.4.6.2**（Steam / GOG）。本项目**不分发游戏文件**。
 - Windows 10/11。
 
-### 推荐：开机自动注入（免手动）
-运行 `auto-inject/INSTALL.vbs` 一次，以后**只要启动 Terraria 就自动注入**，无需手动运行 Loader、也无需在意注入时机。卸载用 `auto-inject/UNINSTALL.vbs`。详见 [auto-inject/说明.md](auto-inject/说明.md)。
+### 推荐：Steam 启动项自动注入（时机最早，最可靠）
+在 Steam 里给 Terraria 设置启动选项（右键游戏 → 属性 → 启动选项）：
+
+```
+"<TerrariaLoader.exe 所在路径>" --steam %command%
+```
+
+以后从 Steam 点"开始游戏"就会**在游戏启动时立刻注入**，魔杖面板等 UI 功能能正确挂上。详见 [Steam启动项设置.md](Steam启动项设置.md)。
+
+> 备用：`auto-inject/INSTALL.vbs` 是守护脚本方案（检测到游戏后注入，时机较晚）。两种选一种即可，不要同时开。
 
 ### 手动步骤
 1. 启动 Terraria 1.4.6.2
