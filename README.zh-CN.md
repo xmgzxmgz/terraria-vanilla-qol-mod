@@ -51,7 +51,10 @@
 - **正版泰拉瑞亚 1.4.6.2**（Steam / GOG）。本项目**不分发游戏文件**。
 - Windows 10/11。
 
-### 步骤
+### 推荐：开机自动注入（免手动）
+运行 `auto-inject/INSTALL.vbs` 一次，以后**只要启动 Terraria 就自动注入**，无需手动运行 Loader、也无需在意注入时机。卸载用 `auto-inject/UNINSTALL.vbs`。详见 [auto-inject/说明.md](auto-inject/说明.md)。
+
+### 手动步骤
 1. 启动 Terraria 1.4.6.2
 2. **管理员身份**运行 `TerrariaLoader.exe`（杀毒拦截 EasyHook 请放行）；桌面出现 `TerrariaPatchInjector-ok.txt` 即成功
 3. 进世界约 1 秒后，创造魔杖会**自动加入背包**（无需按键）；若丢失可按 **`P`** 补发。手持魔杖后：

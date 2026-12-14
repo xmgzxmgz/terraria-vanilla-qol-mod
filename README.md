@@ -51,7 +51,10 @@ All panels and feature names are in **Simplified Chinese**.
 - A **legal copy of Terraria 1.4.6.2** (Steam / GOG). This project does **not** redistribute game files.
 - Windows 10/11.
 
-### Steps
+### Recommended: auto-inject on startup
+Run `auto-inject/INSTALL.vbs` once — from then on the patch is **injected automatically whenever Terraria starts**, no manual Loader step and no timing to worry about. Uninstall with `auto-inject/UNINSTALL.vbs`. See [auto-inject/说明.md](auto-inject/说明.md).
+
+### Manual steps
 1. Launch Terraria 1.4.6.2.
 2. Run `TerrariaLoader.exe` as **Administrator** (allow EasyHook through your antivirus). A desktop file `TerrariaPatchInjector-ok.txt` means injection succeeded.
 3. About 1 second after entering a world, the creation wand is **added to your inventory automatically** (no key needed); press **`P`** to re-issue if lost. Hold it and:
