@@ -1,0 +1,103 @@
+# Terraria Vanilla QoL Mod
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Terraria](https://img.shields.io/badge/Terraria-1.4.6.2-green.svg)](https://terraria.org)
+[![Platform](https://img.shields.io/badge/Platform-Windows-blue.svg)](https://www.microsoft.com/windows)
+
+**Run quality-of-life mods and a creation wand on *vanilla* Terraria — no tModLoader, no game files replaced.**
+
+[简体中文](README.zh-CN.md) · [English](README.md)
+
+---
+
+## What is this?
+
+This is a **runtime injection patch set** for **vanilla Terraria 1.4.6.2**. It adds a creation wand (blueprint / bulk building) and a bundle of QoL (quality-of-life) features to the **original, unmodified game** — using [Harmony](https://github.com/pardeike/Harmony) patches injected into the running process.
+
+Unlike **tModLoader**, you do **not** install a separate game client, replace `Terraria.exe`, or lose your vanilla saves. Launch normal Terraria, run the injector, and the patches live in memory only. Close the game and everything is back to stock vanilla.
+
+> **Keywords:** Terraria vanilla mod, Terraria QoL, Terraria plugin, no tModLoader, Terraria injector, Harmony patch, Terraria 1.4.6 mod, create wand, building wand, vanilla multiplayer mod, Terraria utility mod.
+
+## Features
+
+### Creation wand (`CreateWandPatch`)
+- **Blueprint placement** from PNG color maps or precise `.cwmap` / `qotstruct` data (1:1 tile/wall/style)
+- Built-in presets, adjustable stagger speed, repeat placement (anti-rollback), material consumption toggle
+- Area clear, box-select PNG export, wiring & paint support
+- **Multiplayer-aware**: places tiles via vanilla network messages (`msg17 TileManipulation`) so the server sees them
+
+### QoL bundle (`ImproveGamePatch`)
+Toggle each feature on/off in the in-game panel (**`~`** key):
+
+| Feature | Description |
+|---|---|
+| Vein mining | BFS chain-mining of connected ores |
+| Banner buffs | Banners in inventory grant their buffs |
+| Fast extractor | Instant silt / slush processing |
+| Portable stations | Crafting stations & buffs work from your bag |
+| Infinite buffs | Carry 1 potion = permanent buff |
+| Home teleport | **`H`** to teleport home |
+| Max stack 9999 | Raise item stack limit to 9999 |
+| No tombstone | Don't drop a tombstone on death (coins still drop) |
+| Infinite ammo | Ranged weapons don't consume ammo |
+| Travel shop refresh | **`T`** to reroll the Traveling Merchant stock (singleplayer) |
+| Auto piggy bank | Coins auto-deposit into your piggy bank |
+
+All panels and feature names are in **Simplified Chinese**.
+
+## Install & use
+
+### Requirements
+- A **legal copy of Terraria 1.4.6.2** (Steam / GOG). This project does **not** redistribute game files.
+- Windows 10/11.
+
+### Steps
+1. Launch Terraria 1.4.6.2.
+2. Run `TerrariaLoader.exe` as **Administrator** (allow EasyHook through your antivirus). A desktop file `TerrariaPatchInjector-ok.txt` means injection succeeded.
+3. In game, press **`P`** to receive the creation wand. Hold it and:
+   - **Right click** — wand settings panel (blueprint / presets)
+   - **Left click** — place
+4. Press **`~`** to open the QoL panel and toggle features.
+
+See [USAGE.md](USAGE.md) for the full hotkey table and [MULTIPLAYER.md](MULTIPLAYER.md) for online play.
+
+## Multiplayer (Steam Host & Play / dedicated server)
+
+- Works with **vanilla** servers. **TShock 6.2.1 only supports Terraria 1.4.5.8**, so for 1.4.6 use a Vanilla server or Steam "Host & Play".
+- **Host & Play**: the host injects the patch; friends join with a stock client and see what you build. Friends only need the patch if they also want the wand.
+- Dedicated server: every player who wants the wand injects locally; tiles are synced via standard network messages.
+
+See [MULTIPLAYER.md](MULTIPLAYER.md) for details and diagnostics.
+
+## Build from source
+
+```powershell
+# Requires .NET SDK 8+ and a local Terraria 1.4.6.2 install
+# CreateWandPatch/Directory.Build.props -> point TerrariaSteam at your Terraria folder
+dotnet build CreateWandPatch/CreateWandPatch.csproj -c Release
+dotnet build ImproveGamePatch/ImproveGamePatch.csproj -c Release
+dotnet build TerrariaPatchLoader/TerrariaLoader/TerrariaLoader.csproj -c Release
+```
+
+The build references `Terraria.exe` / `ReLogic.dll` from your own install. Game binaries and decompiled code are **never** committed.
+
+## Diagnostics
+
+Logs are written to your Desktop:
+- `CreateWandPatch-harmony.txt` / `ImproveGamePatch-harmony.txt` — every patch's load status (look for `FAIL`)
+- `CreateWandPatch-mp.log` — multiplayer rollback detection
+- `CreateWandPatch-outgoing-net.log` / `incoming-net.log` — network packets (toggle with **`F9`**)
+
+## Disclaimer
+
+This project was developed with AI-assisted ("vibe coding") iteration and is **not professionally audited**. Injection and memory patching carry risks: crashes, save corruption, or multiplayer kicks may occur. **Back up your characters and worlds before use.** Use at your own risk.
+
+Terraria is © Re-Logic. This is an unofficial fan project and is not affiliated with or endorsed by Re-Logic.
+
+## Credits
+
+Forked from [CreateWand Patch](https://github.com/luruizhe953-netizen/tr-createwand) (MIT) with 1.4.6.2 adaptation, Chinese localization, and extra QoL features. See [CREDITS.md](CREDITS.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

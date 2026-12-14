@@ -1,0 +1,103 @@
+# Terraria 原版 QoL 补丁集
+
+[![License: MIT](https://img.shields.io/badge/许可证-MIT-yellow.svg)](LICENSE)
+[![Terraria](https://img.shields.io/badge/Terraria-1.4.6.2-green.svg)](https://terraria.org)
+[![平台](https://img.shields.io/badge/平台-Windows-blue.svg)](https://www.microsoft.com/windows)
+
+**在「原版」泰拉瑞亚上用创造魔杖和一堆实用功能——不需要 tModLoader，不替换游戏文件。**
+
+[简体中文](README.zh-CN.md) · [English](README.md)
+
+---
+
+## 这是什么？
+
+这是一个针对 **原版泰拉瑞亚 1.4.6.2** 的**运行时注入补丁集**。它用 [Harmony](https://github.com/pardeike/Harmony) 在运行中的游戏进程里打补丁，给**原始、未修改的游戏**加上创造魔杖（蓝图/批量建造）和一系列 QoL（体验优化）功能。
+
+和 **tModLoader** 不同：你**不用装另一个客户端、不用替换 `Terraria.exe`、原版存档照用**。启动原版游戏 → 运行注入器 → 补丁只在内存里生效，关掉游戏一切恢复原版。
+
+> **关键词**：泰拉瑞亚原版模组、泰拉瑞亚 QoL、泰拉瑞亚插件、不用 tModLoader、泰拉瑞亚注入、Harmony 补丁、泰拉瑞亚 1.4.6 模组、创造魔杖、建筑魔杖、原版联机模组、泰拉瑞亚工具。
+
+## 功能
+
+### 创造魔杖（CreateWandPatch）
+- **蓝图放置**：PNG 色图或精确 `.cwmap` / `qotstruct` 数据（物块/墙/样式 1:1）
+- 内置预设、可调逐格速度、重复放置（防回档）、材料消耗开关
+- 区域清空、框选导出 PNG、支持电路与油漆
+- **联机感知**：通过原版网络消息（`msg17 TileManipulation`）放置，服务端可见
+
+### 体验优化（ImproveGamePatch）
+游戏内面板（**`~`** 键）逐项开关：
+
+| 功能 | 说明 |
+|---|---|
+| 连锁挖矿 | BFS 连锁开采相连矿脉 |
+| 旗帜增益 | 背包里的旗帜提供增益 |
+| 快速提炼 | 瞬间处理淤泥/雪泥 |
+| 便携制作 | 背包内制作站与增益生效 |
+| 无限增益 | 携带 1 瓶药水 = 永久增益 |
+| 回家传送 | **`H`** 一键回家 |
+| 堆叠上限 9999 | 物品堆叠上限提升到 9999 |
+| 死亡不掉墓碑 | 死亡不掉落墓碑（金币照掉） |
+| 无限弹药 | 远程武器不消耗弹药 |
+| 旅行商人刷新 | **`T`** 立即刷新商店库存（单机） |
+| 自动存钱 | 金币自动存入猪猪罐 |
+
+所有面板与功能名均为**简体中文**。
+
+## 安装与使用
+
+### 要求
+- **正版泰拉瑞亚 1.4.6.2**（Steam / GOG）。本项目**不分发游戏文件**。
+- Windows 10/11。
+
+### 步骤
+1. 启动 Terraria 1.4.6.2
+2. **管理员身份**运行 `TerrariaLoader.exe`（杀毒拦截 EasyHook 请放行）；桌面出现 `TerrariaPatchInjector-ok.txt` 即成功
+3. 游戏内按 **`P`** 领取创造魔杖，手持后：
+   - **右键** — 魔杖设置面板（蓝图/预设）
+   - **左键** — 放置
+4. 按 **`~`** 打开 QoL 面板开关功能
+
+完整热键见 [USAGE.md](USAGE.md)，联机见 [MULTIPLAYER.md](MULTIPLAYER.md)。
+
+## 联机（Steam 开服并开始游戏 / 独立服务器）
+
+- 支持**原版**服务端。**TShock 6.2.1 只支持 1.4.5.8**，1.4.6 请用原版服务端或 Steam「开服并开始游戏」。
+- **Host & Play**：房主注入补丁，朋友用原版客户端加入即可看到你建的东西；朋友只有想用魔杖时才需各自注入。
+- 独立服务器：每个想用魔杖的玩家本地注入，图格通过标准网络消息同步。
+
+详见 [MULTIPLAYER.md](MULTIPLAYER.md)。
+
+## 从源码构建
+
+```powershell
+# 需要 .NET SDK 8+ 和本地 Terraria 1.4.6.2
+# CreateWandPatch/Directory.Build.props 里把 TerrariaSteam 指向你的泰拉目录
+dotnet build CreateWandPatch/CreateWandPatch.csproj -c Release
+dotnet build ImproveGamePatch/ImproveGamePatch.csproj -c Release
+dotnet build TerrariaPatchLoader/TerrariaLoader/TerrariaLoader.csproj -c Release
+```
+
+构建引用你自己安装目录里的 `Terraria.exe` / `ReLogic.dll`。游戏二进制和反编译代码**永不提交**。
+
+## 诊断
+
+日志写在桌面：
+- `CreateWandPatch-harmony.txt` / `ImproveGamePatch-harmony.txt` — 每个补丁的加载状态（找 `FAIL`）
+- `CreateWandPatch-mp.log` — 联机回档检测
+- `CreateWandPatch-outgoing-net.log` / `incoming-net.log` — 网络包（**`F9`** 开关）
+
+## 免责声明
+
+本项目由 AI 辅助（vibe coding）迭代开发，**未经专业审计**。注入与内存修改有风险：可能崩溃、坏档、联机被踢。**使用前请备份角色和世界**，风险自负。
+
+Terraria 版权归 Re-Logic 所有。本项目为非官方爱好者作品，与 Re-Logic 无关联、未获其认可。
+
+## 致谢
+
+派生自 [CreateWand Patch](https://github.com/luruizhe953-netizen/tr-createwand)（MIT），在 1.4.6.2 适配、汉化与新增功能基础上发展。见 [CREDITS.md](CREDITS.md)。
+
+## 许可证
+
+MIT — 见 [LICENSE](LICENSE)。
