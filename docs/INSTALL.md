@@ -6,7 +6,7 @@
 2. Copy everything from `TerrariaPatchLoader/TerrariaLoader/bin/Release/net472/` to one folder.
 3. Start Terraria (main menu or in-world).
 4. Run `TerrariaLoader.exe` as administrator if injection fails.
-5. In-game: obtain Create Wand (item **6147**), load a blueprint, use patch hotkeys.
+5. In-game: the Create Wand (item **6196**) is auto-granted ~1s after entering a world (press `P` to re-issue); load a blueprint and use patch hotkeys.
 
 Details: `TerrariaPatchLoader/使用说明.txt` (Chinese).
 
@@ -14,7 +14,7 @@ Details: `TerrariaPatchLoader/使用说明.txt` (Chinese).
 
 | Input | Action |
 |-------|--------|
-| `P` | Grant Create Wand (6147) — **no wand required**; short cooldown |
+| `P` | Grant Create Wand (6196) — auto-granted on world enter; this key re-issues; short cooldown |
 | `\` / `OemPipe` | Placement master toggle |
 | `N` | Multiplayer placement mode (handheld + fallback msg17) |
 | `[` | Fast / staggered placement |

@@ -2,7 +2,7 @@
 
 **中文说明：** [README.zh-CN.md](README.zh-CN.md)
 
-Harmony patch for Terraria **Create Wand** (item 6147): blueprint placement (PNG datamap + precise `cwmap` / qotstruct), multiplayer-friendly server-visible tiles on TShock, and an optional process injector.
+Harmony patch for a Create Wand item (ID **6196**, 1.4.6.2 free slot; formerly 6147 in upstream 1.4.5.8): blueprint placement (PNG datamap + precise `cwmap` / qotstruct), multiplayer-friendly server-visible tiles, and an optional process injector.
 
 > **Note:** You need a legal copy of Terraria. This project does not redistribute game assets or binaries.
 
@@ -19,7 +19,7 @@ Optional (not copied by default): `ImproveGame/` (QoT mod), `TerrariaServer/` (s
 
 1. **Build** — see [docs/BUILD.md](docs/BUILD.md)
 2. **Inject & play** — see [docs/INSTALL.md](docs/INSTALL.md)
-3. In a world, press **`P`** to receive the Create Wand (item **6147**); vanilla has no drop for this item.
+3. In a world, the Create Wand (item **6196**) is auto-granted ~1s after entering (press `P` to re-issue).
 4. **Multiplayer** — in-game mode `N` = handheld + explicit msg17; see docs for TShock notes
 
 ## Features (summary)
@@ -50,7 +50,7 @@ Optional (not copied by default): `ImproveGame/` (QoT mod), `TerrariaServer/` (s
 
 | Key | Needs wand in hand? | Action |
 |-----|---------------------|--------|
-| **`P`** | **No** (in-world) | Grant Create Wand (6147); cooldown if spammed |
+| **`P`** | **No** (in-world) | Grant Create Wand (6196); cooldown if spammed |
 | `\` / `OemPipe` | Yes | Placement master toggle |
 | `[` | Yes | Fast / staggered placement toggle (shows current speed) |
 | `]` | Yes | Pre‑placement clear mode: Off → Staggered → Fast (includes wires) |

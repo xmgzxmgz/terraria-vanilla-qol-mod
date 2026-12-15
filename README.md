@@ -77,7 +77,7 @@ See [USAGE.md](USAGE.md) for the full hotkey table and [MULTIPLAYER.md](MULTIPLA
 ## Multiplayer (Steam Host & Play / dedicated server)
 
 - Works with **vanilla** servers. **TShock 6.2.1 only supports Terraria 1.4.5.8**, so for 1.4.6 use a Vanilla server or Steam "Host & Play".
-- **Host & Play**: the host injects the patch; friends join with a stock client and see what you build. Friends only need the patch if they also want the wand.
+- **Host & Play**: the host injects the patch; friends join with a stock client and see what you build. **Friends must also inject the same patch if they want to use the wand** (it is a custom item, ID 6196, not present in vanilla).
 - Dedicated server: every player who wants the wand injects locally; tiles are synced via standard network messages.
 
 See [MULTIPLAYER.md](MULTIPLAYER.md) for details and diagnostics.
