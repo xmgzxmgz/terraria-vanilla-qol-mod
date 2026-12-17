@@ -42,8 +42,28 @@ Toggle each feature on/off in the in-game panel (**`~`** key):
 | Infinite ammo | Ranged weapons don't consume ammo |
 | Travel shop refresh | **`T`** to reroll the Traveling Merchant stock (singleplayer) |
 | Auto piggy bank | Coins auto-deposit into your piggy bank |
+| **Auto fishing** | Casts & reels automatically while holding a rod + bait |
+| **Auto heal** | Drinks a healing potion when below 45% HP |
+| **Auto buff** | Re-applies buff potions automatically |
+| **Auto open bags** | Auto-opens boss bags / crates / goodie bags |
+| **Bigger pickup range** | Pickup radius +26 tiles |
+| **Auto trash** | Drops junk (gel, dirt...) when a stack reaches 500 |
+| **Tree chop** | One chop fells the whole tree |
+| **Map click teleport** | Click anywhere on the fullscreen map to teleport (MP-safe) |
+| **Coord teleport** | Type `/tp X Y` in chat |
+| **Teammate teleport** | **`G`** cycles through teammates and teleports to them |
+| **Death point teleport** | **`V`** returns to your last death point |
+| **Waypoints** | **`F6`** save, **`J`** teleport back |
+| **Build platform** | **`F1`** lays 60-tile platform row in facing direction (+ torches) |
+| **Hellevator** | **`F2`** digs a 2×120 shaft down |
+| **Clear box** | **`F3`** clears a 21×13 box at the cursor |
+| **Wall fill** | **`F4`** fills a 21×13 box at the cursor with stone walls |
+| **Auto torches** | **`F5`** places torches along ground in facing direction |
+| **Teammate HUD** | Teammate HP / direction / distance at top-left |
+| **Boss pointer** | Boss HP / direction / distance at top center |
+| **Mob health bars** | HP bars above nearby enemies |
 
-All panels and feature names are in **Simplified Chinese**.
+All panels and feature names are in **Simplified Chinese**. Teleport & build features use vanilla network messages (`msg13`/`msg17`), so they work on vanilla servers and in Steam multiplayer; visual features are client-side only.
 
 ## Install & use
 

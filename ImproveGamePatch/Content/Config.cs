@@ -102,24 +102,42 @@ namespace ImproveGamePatch.Content
         {
             return new Dictionary<string, object>
             {
+                // 原有功能
                 ["VeinMiner"] = true,
                 ["AutoPiggyBank"] = true,
-                ["HigherTree"] = true,
                 ["BannerPatch"] = true,
                 ["FasterExtractinator"] = true,
                 ["PortableStation"] = true,
                 ["InfiniteBuff"] = true,
                 ["HomeTeleport"] = true,
                 ["RefreshTravelShop"] = true,
-                ["WeatherControl"] = true,
-                ["ForceFestival"] = true,
-                ["AutoTrash"] = true,
-                ["BigBag"] = true,
                 ["MaxStack"] = true,
                 ["NoTombstone"] = true,
                 ["InfiniteAmmo"] = true,
-                ["FishingNoCooldown"] = true,
-                ["RefreshTravelShop"] = true,
+                // 新增：传送类
+                ["MapTeleport"] = true,
+                ["CoordTeleport"] = true,
+                ["TeammateTeleport"] = true,
+                ["DeathTeleport"] = true,
+                ["WaypointTeleport"] = true,
+                // 新增：建造类
+                ["BuildPlatform"] = true,
+                ["Hellevator"] = true,
+                ["ClearBox"] = true,
+                ["WallFill"] = true,
+                ["TorchPlace"] = true,
+                ["TreeChop"] = true,
+                // 新增：自动化类
+                ["AutoFishing"] = true,
+                ["AutoHeal"] = true,
+                ["AutoBuff"] = true,
+                ["AutoOpenBag"] = true,
+                ["PickupRange"] = true,
+                ["AutoTrash"] = true,
+                // 新增：视觉信息类
+                ["TeammateHUD"] = true,
+                ["BossPointer"] = true,
+                ["NpcHealthBars"] = true,
             };
         }
     }
